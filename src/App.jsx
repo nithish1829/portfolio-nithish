@@ -109,6 +109,17 @@ function App() {
         </div>
       </section>
 
+      {/* Summary Section */}
+      <section className="summary-section glass-panel scroll-reveal">
+        <h2 className="section-title">Summary</h2>
+        <p className="summary-text">
+          Java Full‑Stack Developer with 3+ years of experience building scalable backend services
+          using Spring Boot, REST APIs, and Microservices, complemented by strong front‑end skills
+          in React, HTML, CSS, and modern UI patterns. Passionate about clean architecture,
+          performance optimization, and delivering polished user experiences.
+        </p>
+      </section>
+
       {/* About Section */}
       <section className="section container" id="about" ref={aboutRef}>
         <h2 className={`section-title scroll-reveal ${aboutVisible ? 'visible' : ''}`}>01. About Me</h2>
@@ -249,6 +260,27 @@ function App() {
             <li>Git & GitHub Fundamentals – Self-paced (2023)</li>
           </ul>
         </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="contact-section glass-panel scroll-reveal">
+        <h2 className="section-title">Get in Touch</h2>
+        <form className="contact-form" onSubmit={(e) => {
+          e.preventDefault();
+          // Simple mailto handling
+          const name = e.target.name.value;
+          const email = e.target.email.value;
+          const subject = e.target.subject.value;
+          const message = e.target.message.value;
+          const mailto = `mailto:nithishmaran04@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent('Name: '+name+'%0D%0AEmail: '+email+'%0D%0A%0D%0A'+message)}`;
+          window.location.href = mailto;
+        }}>
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <input type="text" name="subject" placeholder="Subject" required />
+          <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+          <button type="submit" className="btn-primary">Send Message</button>
+        </form>
       </section>
 
       {/* Footer */}
